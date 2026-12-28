@@ -1,27 +1,27 @@
 window.PORTFOLIO_CONFIG = {
   name: "Aravindhan S",
   subtitle:
-    "Independent developer and designer focused on fast, tactile web experiences, clean systems, and thoughtful visual craft.",
+    "Computer Science student at CEG exploring Quantum Machine Learning, full-stack web applications, and thoughtful digital interfaces.",
 
   discordUserId: "716623608096489535",
   
   aboutLead:
-    "I build software that feels intentional—balancing technical performance with quiet, durable aesthetics.",
+    "CS undergrad at College of Engineering, Guindy building across full-stack web, machine learning, and quantum computing.",
   aboutBody:
-    "Currently exploring interactive web graphics, developer tools, and photography. Everything on this page is static HTML, CSS, and vanilla JS—engineered to deploy straight to GitHub Pages.",
+    "Head of Tech Domain at Quizzers Anonymous (CEG), researching Quantum SVMs for battery degradation with Qiskit, and building fast, practical web apps.",
 
   focus: [
-    "Frontend Architecture",
-    "Interactive Web Graphics",
-    "Design Systems",
-    "Performance & Accessibility",
+    "Machine Learning & Qiskit",
+    "Full-Stack Web Apps",
+    "Cloud & Cybersecurity",
+    "Computer Vision & NLP",
   ],
 
   tools: [
-    "TypeScript / JavaScript",
-    "HTML5 Canvas & WebGL",
-    "CSS Grid & Motion",
-    "Git & GitHub Pages",
+    "Python · Java · C/C++",
+    "PyTorch · Qiskit · OpenCV",
+    "React · Node.js · Express",
+    "SQL · MongoDB · Git",
   ],
 
   email: "aravindhanks2005@gmail.com",

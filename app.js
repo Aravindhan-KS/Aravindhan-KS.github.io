@@ -118,12 +118,13 @@
         statusTextEl.textContent = `Listening to ${data.spotify.song} — ${data.spotify.artist}`;
       } else if (custom) {
         statusTextEl.textContent = `Discord (${state}): ${custom.state}`;
+      } else if (state === "offline") {
+        setFallbackStatus();
       } else {
         const labels = {
           online: "Discord: Online",
           idle: "Discord: Idle",
           dnd: "Discord: Do Not Disturb",
-          offline: "Discord: Offline",
         };
         statusTextEl.textContent = labels[state] || "Discord: Online";
       }
