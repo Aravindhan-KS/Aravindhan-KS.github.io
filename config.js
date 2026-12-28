@@ -41,7 +41,7 @@ window.PORTFOLIO_CONFIG = {
     "Git & GitHub Pages",
   ],
 
-  email: "you@example.com",
+  email: "aravindhanks2005@example.com",
 
   /**
    * Place your CV PDF at ./assets/cv.pdf (or link to an external URL).
@@ -50,8 +50,8 @@ window.PORTFOLIO_CONFIG = {
   cvLabel: "View CV",
 
   socials: [
-    { label: "GitHub", url: "https://github.com/yourusername" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/yourusername" },
+    { label: "GitHub", url: "https://github.com/Aravindhan-KS" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/aravindhan-ks" },
   ],
 
   projects: [
