@@ -137,40 +137,59 @@
     setInterval(loadDiscordStatus, 30000);
   }
 
-  // 3. Stats Page Hydration (stats.html)
+  // 3. 2026 Wrapped Hydration (#stats)
   setText("stats-year-badge", cfg.statsYear);
-  setText("stats-subtitle", cfg.statsSubtitle);
 
-  const statsGrid = document.getElementById("stats-grid");
-  if (statsGrid && Array.isArray(cfg.statsOverview)) {
-    statsGrid.innerHTML = cfg.statsOverview
+  const wrappedDetails = document.getElementById("wrapped-details");
+  if (wrappedDetails && Array.isArray(cfg.wrappedCards)) {
+    wrappedDetails.innerHTML = cfg.wrappedCards
       .map(
-        (item) => `
-      <div class="stat-card">
-        <div class="stat-label">${escapeHtml(item.label)}</div>
-        <div class="stat-value">${escapeHtml(item.value)}</div>
-        <div class="stat-note">${escapeHtml(item.note || "")}</div>
+        (card) => `
+      <div class="wrapped-card">
+        <div class="wrapped-head">
+          <span class="wrapped-platform">${escapeHtml(card.platform)}</span>
+          ${card.handle ? `<span class="wrapped-handle">${escapeHtml(card.handle)}</span>` : ""}
+        </div>
+        ${
+          card.headlineValue
+            ? `<div class="wrapped-hero">
+                <div class="stat-value">${escapeHtml(card.headlineValue)}</div>
+                <div class="stat-label">${escapeHtml(card.headlineLabel || "")}</div>
+              </div>`
+            : ""
+        }
+        ${
+          card.wip
+            ? `<div class="wip-box">
+                <div class="wip-meta">
+                  <span class="wrapped-k">Work in Progress</span>
+                  <span class="wip-pct">${Math.max(0, Math.min(100, Number(card.wipProgress) || 50))}%</span>
+                </div>
+                <div class="wip-bar" role="progressbar" aria-valuenow="${Math.max(0, Math.min(100, Number(card.wipProgress) || 50))}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wip-fill" style="width: ${Math.max(0, Math.min(100, Number(card.wipProgress) || 50))}%"></div>
+                </div>
+                <p class="wip-note">${escapeHtml(card.wipLabel || "Incoming soon...")}</p>
+              </div>`
+            : `<ul class="wrapped-list">
+                ${(card.items || [])
+                  .map(
+                    (item) => `
+                  <li class="wrapped-item">
+                    <span class="wrapped-k">${escapeHtml(item.k)}</span>
+                    ${
+                      Array.isArray(item.v)
+                        ? `<ul class="wrapped-sublist">${item.v
+                            .map((entry) => `<li>${escapeHtml(entry)}</li>`)
+                            .join("")}</ul>`
+                        : `<span class="wrapped-v">${escapeHtml(item.v)}</span>`
+                    }
+                  </li>`
+                  )
+                  .join("")}
+              </ul>`
+        }
       </div>`
       )
-      .join("");
-  }
-
-  const statsBreakdown = document.getElementById("stats-breakdown");
-  if (statsBreakdown && Array.isArray(cfg.statsBreakdown)) {
-    statsBreakdown.innerHTML = cfg.statsBreakdown
-      .map((row) => {
-        const pct = Math.max(0, Math.min(100, Number(row.percent) || 0));
-        return `
-      <div class="breakdown-row">
-        <div class="breakdown-head">
-          <span>${escapeHtml(row.label)}</span>
-          <span class="breakdown-val">${escapeHtml(row.value)}</span>
-        </div>
-        <div class="breakdown-track">
-          <div class="breakdown-fill" style="width: ${pct}%"></div>
-        </div>
-      </div>`;
-      })
       .join("");
   }
 

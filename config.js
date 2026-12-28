@@ -1,18 +1,8 @@
-/**
- * Portfolio Configuration
- * Edit this file to customize your name, bio, projects, links, CV, Discord status, and stats.
- */
 window.PORTFOLIO_CONFIG = {
   name: "Aravindhan S",
   subtitle:
     "Independent developer and designer focused on fast, tactile web experiences, clean systems, and thoughtful visual craft.",
 
-  /**
-   * Live Discord Status (Free Tier via Lanyard API — works on GitHub Pages!)
-   * 1. Join the Lanyard Discord server (discord.gg/lanyard) with your Discord account.
-   * 2. Paste your Discord User ID below (e.g. "123456789012345678").
-   * Leave empty "" to use a random status from fallbackStatuses instead.
-   */
   discordUserId: "716623608096489535",
   fallbackStatuses: [
     "Shipping small experiments on the web",
@@ -41,7 +31,7 @@ window.PORTFOLIO_CONFIG = {
     "Git & GitHub Pages",
   ],
 
-  email: "aravindhanks2005@example.com",
+  email: "aravindhanks2005@gmail.com",
 
   /**
    * Place your CV PDF at ./assets/cv.pdf (or link to an external URL).
@@ -89,22 +79,50 @@ window.PORTFOLIO_CONFIG = {
     },
   ],
 
-  /**
-   * Previous Year Stats (displayed on stats.html)
-   */
-  statsYear: "2026 Year in Review",
-  statsSubtitle:
-    "A snapshot of code shipped, experiments built, and time spent learning over the past year.",
-  statsOverview: [
-    { label: "Commits Pushed", value: "842", note: "Across 14 repositories" },
-    { label: "Projects Shipped", value: "9", note: "Web apps, tools & experiments" },
-    { label: "Hours Coding", value: "1,120", note: "Tracked via editor" },
-    { label: "Books & Papers", value: "18", note: "Systems, design & fiction" },
-  ],
-  statsBreakdown: [
-    { label: "TypeScript / JavaScript", value: "48%", percent: 48 },
-    { label: "Python", value: "24%", percent: 24 },
-    { label: "HTML / CSS / Canvas", value: "18%", percent: 18 },
-    { label: "Shell & Config", value: "10%", percent: 10 },
+  statsYear: "2026 Wrapped",
+  wrappedCards: [
+    {
+      platform: "Spotify",
+      headlineValue: "30,375",
+      headlineLabel: "Minutes Listened",
+      items: [
+        {
+          k: "Top Artists",
+          v: [
+            "Kanye West",
+            "Anirudh Ravichander",
+            "Tame Impala",
+            "Daft Punk",
+            "A.R. Rahman",
+          ],
+        },
+      ],
+    },
+    {
+      platform: "GeoGuessr",
+      headlineValue: "8,400",
+      headlineLabel: "Locations Explored",
+      items: [
+        { k: "Solo Duels", v: "891 played · 503W / 379L (57% winrate)" },
+        { k: "Best Region", v: "Belgium (4,662 avg)" },
+      ],
+    },
+    {
+      platform: "Chess.com",
+      headlineValue: "657",
+      headlineLabel: "Puzzles Solved",
+      items: [
+        { k: "Day Streak", v: "281 days" },
+        { k: "Games Played", v: "47" },
+        { k: "Countries Faced", v: "24" },
+      ],
+    },
+    {
+      platform: "Letterboxd",
+      handle: "Work In Progress",
+      wip: true,
+      wipLabel: "2026 Film Reviews Incoming",
+      wipProgress: 65,
+    },
   ],
 };
