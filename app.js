@@ -97,12 +97,25 @@
         statusDotEl.className = `pulse-dot status-${state}`;
       }
 
-      const custom = Array.isArray(data.activities)
-        ? data.activities.find((a) => a.type === 4 && a.state)
-        : null;
+      const activities = Array.isArray(data.activities) ? data.activities : [];
+      const richActivity = activities.find((a) => a.type !== 4);
+      const custom = activities.find((a) => a.type === 4 && a.state);
 
-      if (data.listening_to_spotify && data.spotify) {
-        statusTextEl.textContent = `Discord: Listening to ${data.spotify.song} — ${data.spotify.artist}`;
+      if (richActivity) {
+        const typePrefixes = {
+          0: "Playing",
+          1: "Streaming",
+          2: "Listening to",
+          3: "Watching",
+          5: "Competing in",
+        };
+        const prefix = typePrefixes[richActivity.type] || "Active:";
+        const extra = richActivity.details || richActivity.state;
+        statusTextEl.textContent = extra
+          ? `${prefix} ${richActivity.name} — ${extra}`
+          : `${prefix} ${richActivity.name}`;
+      } else if (data.listening_to_spotify && data.spotify) {
+        statusTextEl.textContent = `Listening to ${data.spotify.song} — ${data.spotify.artist}`;
       } else if (custom) {
         statusTextEl.textContent = `Discord (${state}): ${custom.state}`;
       } else {
@@ -120,6 +133,9 @@
   }
 
   loadDiscordStatus();
+  if (cfg.discordUserId) {
+    setInterval(loadDiscordStatus, 30000);
+  }
 
   // 3. Stats Page Hydration (stats.html)
   setText("stats-year-badge", cfg.statsYear);
