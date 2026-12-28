@@ -4,14 +4,7 @@ window.PORTFOLIO_CONFIG = {
     "Independent developer and designer focused on fast, tactile web experiences, clean systems, and thoughtful visual craft.",
 
   discordUserId: "716623608096489535",
-  fallbackStatuses: [
-    "Shipping small experiments on the web",
-    "Tinkering with vector fields & shaders",
-    "Caffeine-powered problem solving",
-    "Reading docs & breaking things locally",
-    "Currently offline — probably touching grass",
-  ],
-
+  
   aboutLead:
     "I build software that feels intentional—balancing technical performance with quiet, durable aesthetics.",
   aboutBody:
@@ -46,36 +39,20 @@ window.PORTFOLIO_CONFIG = {
 
   projects: [
     {
-      title: "Project One",
+      title: "Quantum ML for Battery Dendrite Detection",
+      year: "2026",
+      tag: "Quantum ML",
+      description:
+        "End-to-end Python & Qiskit pipeline processing NASA battery cycling data with dQ/dV indicators, PCA encoding, and 4-kernel Quantum SVMs across a 5-class degradation task.",
+      url: "https://github.com/Aravindhan-KS",
+    },
+    {
+      title: "Quizzers Anonymous — CEG",
       year: "2026",
       tag: "Web App",
       description:
-        "A fast, keyboard-first workspace tool built with zero external runtime dependencies.",
-      url: "https://github.com/yourusername/project-one",
-    },
-    {
-      title: "Project Two",
-      year: "2025",
-      tag: "Interactive",
-      description:
-        "Procedural canvas experiments exploring natural motion, grain, and tactile physics.",
-      url: "https://github.com/yourusername/project-two",
-    },
-    {
-      title: "Project Three",
-      year: "2025",
-      tag: "Open Source",
-      description:
-        "Lightweight CLI utility for optimizing static assets before deploying to GitHub Pages.",
-      url: "https://github.com/yourusername/project-three",
-    },
-    {
-      title: "Project Four",
-      year: "2024",
-      tag: "Photography",
-      description:
-        "Minimalist photo journal with EXIF metadata, responsive WebP delivery, and darkroom tones.",
-      url: "https://github.com/yourusername/project-four",
+        "Official club web application built with React and Tailwind CSS featuring JSON-driven events, team profiles, articles, gallery viewer, and quiz-sets deployed on Vercel.",
+      url: "https://github.com/Quizzers-Anonymous/QA-Website",
     },
   ],
 
@@ -103,8 +80,9 @@ window.PORTFOLIO_CONFIG = {
       headlineValue: "8,400",
       headlineLabel: "Locations Explored",
       items: [
-        { k: "Solo Duels", v: "891 played · 503W / 379L (57% winrate)" },
+        { k: "Solo Duels", v: "882 played · 503W / 379L (57% winrate)" },
         { k: "Best Region", v: "Belgium (4,662 avg)" },
+        { k: "Current Rank", v: "Master II" },
       ],
     },
     {
