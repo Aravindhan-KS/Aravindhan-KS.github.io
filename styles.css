@@ -102,11 +102,12 @@ body {
   letter-spacing: -0.01em;
 }
 
-.brand-dot {
-  width: 9px;
-  height: 9px;
+.brand-logo {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--accent);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
 }
 
 .site-nav {
